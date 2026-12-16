@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+# Global cleanup status
+FAILED=0
+
 # --------------------------------------
 #  VirtualBox Data Cleaner
 # --------------------------------------
-vboxcleaner() 
+vboxdatacleaner() 
 {
     echo "======================================"
     echo "       VBOXCLEANER - WARNING"
@@ -75,11 +78,27 @@ vboxcleaner()
     echo "VirtualBox cleanup completed successfully!"
 }
 
+# --------------------------------------
 # Main execution
-if vboxcleaner;
-then
+# --------------------------------------
+vboxcleaner()
+{
+    echo
+    echo "Starting Vbox cleanup..."
+    vboxdatacleaner
+
     echo "Exiting in 2 seconds..."
     sleep 2
-else
-    exit 1
-fi
+
+    return "$FAILED"
+}
+
+# --------------------------------------
+# Main entry point
+# --------------------------------------
+main()
+{
+    vboxcleaner
+}
+
+main "$@"
