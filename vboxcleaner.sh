@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-set -Eeuo pipefail
+set -o errexit
+set -o pipefail
 
 # Global cleanup status
 FAILED=0
