@@ -39,7 +39,7 @@ vboxdatacleaner()
         fi
     fi
 
-    printf "Are you sure you want to continue? (y/N): "
+    printf "Are you sure you want to continue? [y/N]: "
     read -r confirm
 
     if [[ "$confirm" != "y" ]]; 
