@@ -6,9 +6,9 @@ set -o pipefail
 FAILED=0
 
 # --------------------------------------
-#  VirtualBox Data Cleaner
+#  VirtualBox Remover
 # --------------------------------------
-vboxdatacleaner() 
+vboxremover() 
 {
     echo "======================================"
     echo "       VBOXCLEANER - WARNING"
@@ -85,8 +85,7 @@ vboxdatacleaner()
 vboxcleaner()
 {
     echo
-    echo "Starting Vbox cleanup..."
-    vboxdatacleaner
+    vboxremover
 
     echo "Exiting in 2 seconds..."
     sleep 2
